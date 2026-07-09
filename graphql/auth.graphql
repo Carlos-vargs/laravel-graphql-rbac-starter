@@ -1,0 +1,21 @@
+type AuthPayload {
+    token: String!
+    token_type: String!
+    user: User!
+}
+
+input LoginInput {
+    email: String!
+    password: String!
+    device_name: String = "api-token"
+}
+
+input UpdateProfileInput {
+    name: String
+    email: String
+}
+
+input ChangePasswordInput {
+    current_password: String!
+    password: String!
+}
