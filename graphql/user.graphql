@@ -1,0 +1,39 @@
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    is_active: Boolean!
+    last_login_at: DateTime
+    created_at: DateTime
+    updated_at: DateTime
+    deleted_at: DateTime
+    roles: [Role!]!
+    permissions: [Permission!]!
+}
+
+type UserPaginator {
+    data: [User!]!
+    paginatorInfo: PaginatorInfo!
+}
+
+type PaginatorInfo {
+    currentPage: Int!
+    lastPage: Int!
+    perPage: Int!
+    total: Int!
+    hasMorePages: Boolean!
+}
+
+input CreateUserInput {
+    name: String!
+    email: String!
+    password: String!
+    is_active: Boolean = true
+}
+
+input UpdateUserInput {
+    name: String
+    email: String
+    password: String
+    is_active: Boolean
+}
