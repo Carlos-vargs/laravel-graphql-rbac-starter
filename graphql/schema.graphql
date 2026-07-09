@@ -1,0 +1,34 @@
+#import auth.graphql
+#import user.graphql
+#import role.graphql
+#import permission.graphql
+
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+type Query {
+    me: User @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Auth\\Me")
+    users(first: Int = 15, page: Int = 1): UserPaginator @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Users\\Users")
+    user(id: ID!): User @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Users\\User")
+    roles(first: Int = 15, page: Int = 1): RolePaginator @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Roles\\Roles")
+    role(id: ID!): Role @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Roles\\Role")
+    permissions(first: Int = 50, page: Int = 1): PermissionPaginator @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Permissions\\Permissions")
+    permission(id: ID!): Permission @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Queries\\Permissions\\Permission")
+}
+
+type Mutation {
+    login(input: LoginInput!): AuthPayload! @field(resolver: "App\\GraphQL\\Mutations\\Auth\\Login")
+    logout: Boolean! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Auth\\Logout")
+    updateProfile(input: UpdateProfileInput!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Auth\\UpdateProfile")
+    changePassword(input: ChangePasswordInput!): Boolean! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Auth\\ChangePassword")
+    createUser(input: CreateUserInput!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@create")
+    updateUser(id: ID!, input: UpdateUserInput!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@update")
+    deleteUser(id: ID!): Boolean! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@delete")
+    restoreUser(id: ID!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@restore")
+    toggleUserActive(id: ID!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@toggleActive")
+    syncUserRoles(id: ID!, roles: [String!]!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@syncRoles")
+    syncUserPermissions(id: ID!, permissions: [String!]!): User! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Users\\UserMutations@syncPermissions")
+    createRole(input: RoleInput!): Role! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Roles\\RoleMutations@create")
+    updateRole(id: ID!, input: RoleInput!): Role! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Roles\\RoleMutations@update")
+    deleteRole(id: ID!): Boolean! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Roles\\RoleMutations@delete")
+    syncRolePermissions(id: ID!, permissions: [String!]!): Role! @guard(with: ["sanctum"]) @field(resolver: "App\\GraphQL\\Mutations\\Roles\\RoleMutations@syncPermissions")
+}
